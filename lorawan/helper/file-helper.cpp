@@ -531,7 +531,11 @@ std::string getProgramDir()
     HRESULT result = GetModuleFileNameA(nullptr,path,MAX_PATH);
     if (!SUCCEEDED(result))
         return "";
-    return std::string(path);
+    std::string r(path);
+    auto p = r.find_last_of('\\');
+    if (p!= std::string::npos)
+        r = r.substr(0, p);
+    return r;
 #else
     // Linux
     char path[PATH_MAX];
